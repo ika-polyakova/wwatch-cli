@@ -23,6 +23,10 @@ test('parseCli rejects fast interval', () => {
   assert.throws(() => parseCli([ADDRESS, '--interval', '100']), /interval/);
 });
 
+test('parseCli rejects negative iterations', () => {
+  assert.throws(() => parseCli([ADDRESS, '--iterations', '-1']), /iterations/);
+});
+
 test('formatEvent marks the first value as a sample', () => {
   const line = formatEvent(ADDRESS, 1000n, null, new Date(0));
   const event = JSON.parse(line) as { type: string; deltaWei: string; direction: string };
